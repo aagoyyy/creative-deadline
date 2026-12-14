@@ -1,5 +1,9 @@
 
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
+const sync = require("./sync");
+
+exports.onTaskWritten = sync.onTaskWritten;
+exports.sheetSync = sync.sheetSync;
 const { initializeApp } = require("firebase-admin/app");
 const { getAuth } = require("firebase-admin/auth");
 const {
