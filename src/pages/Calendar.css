@@ -256,12 +256,12 @@
 
 /* Weekend dibuat sedikit berbeda dari weekday, tetap subtle. */
 .calendar-panel .weekend-weekday {
-  color: #b7e95a;
-  background: #18231a;
+  color: #96D000;
+  background: #172318;
 }
 
 .calendar-panel .day-cell.weekend-day {
-  background: #17221a;
+  background: #172318;
 }
 
 .calendar-panel .day-cell.empty-day {

@@ -105,8 +105,11 @@ export default function TaskModal({
     setPicUid(existingCreative?.uid || '')
     setStart(toDateInput(task?.startDate || task?.start))
     setDeadline(toDateInput(task?.deadline))
-    setProject(task?.project || 'Organic')
-    setType(task?.type || 'Video')
+    const taskProject = task?.project || 'Organic'
+    const taskType = task?.type || 'Video'
+
+    setProject(taskProject)
+    setType(taskType === 'Poster' && taskProject !== 'SMM' ? 'Video' : taskType)
     setPriority(normalizePriority(task?.priority))
     setStatus(normalizeStatus(task?.status))
     setLink(task?.link || '')
@@ -229,7 +232,15 @@ export default function TaskModal({
           Project
           <select
             value={project}
-            onChange={(event) => setProject(event.target.value)}
+            onChange={(event) => {
+              const nextProject = event.target.value
+              setProject(nextProject)
+
+              // Poster hanya tersedia untuk project SMM.
+              if (nextProject !== 'SMM' && type === 'Poster') {
+                setType('Video')
+              }
+            }}
           >
             <option>Organic</option>
             <option>SMM</option>
@@ -247,6 +258,7 @@ export default function TaskModal({
             <option>Video</option>
             <option>Carousel</option>
             <option>Single Image</option>
+            {project === 'SMM' && <option>Poster</option>}
           </select>
         </label>
 
